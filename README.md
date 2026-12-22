@@ -65,3 +65,5 @@ Adapted from [CBIO7501 Reproducible and Open Science](https://github.com/khan-la
 by Aziz Khan and contributors (MIT for code, [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)
 for text). This implementation uses the course template, example data and
 lesson code with project-specific documentation and checks.
+
+Practice project from the Reproducible and Open Science lessons.
