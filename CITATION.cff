@@ -10,7 +10,7 @@ authors:
     orcid: "https://orcid.org/0009-0006-8450-1284"
 repository-code: "https://github.com/myusufalghifari10/ltee-project"
 license: MIT
-version: "0.1.0"
+version: "1.0.0"
 keywords:
   - reproducibility
   - variant calling

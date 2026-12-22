@@ -1,10 +1,9 @@
 # Apptainer image of this project, made from the Docker image (lesson 08).
-# Build on Linux (or WSL2, or the cluster) after pushing the Docker image:
-#   apptainer build containers/PROJECT.sif containers/apptainer.def
-# Or straight from a local Docker image, without this file:
-#   apptainer build containers/PROJECT.sif docker-daemon://PROJECT:0.1.0
-Bootstrap: docker
-From: ghcr.io/myusufalghifari10/ltee-project:0.1.0
+# First build ltee-project:local as described in the repository README.
+# From the same Docker host, run:
+#   apptainer build containers/ltee-project.sif containers/apptainer.def
+Bootstrap: docker-daemon
+From: ltee-project:local
 
 %runscript
     exec /entrypoint.sh "$@"
