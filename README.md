@@ -1,6 +1,7 @@
 # LTEE variant calling
 
 [![Reproduce](https://github.com/myusufalghifari10/ltee-project/actions/workflows/reproduce.yml/badge.svg?branch=main)](https://github.com/myusufalghifari10/ltee-project/actions/workflows/reproduce.yml)
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25524909.svg)](https://doi.org/10.5281/zenodo.25524909)
 
 How many differences from the reference genome are visible in three *E. coli*
 clones from the Ara-3 population of the Long-Term Evolution Experiment (LTEE)?
@@ -88,7 +89,9 @@ This teaching project has no separate publication. The source study is
 
 ## Cite, license and credits
 
-Use [CITATION.cff](CITATION.cff) to cite this implementation. Code is licensed
+Use [CITATION.cff](CITATION.cff) to cite this implementation (release v1.0.0 DOI:
+[10.5281/zenodo.25524909](https://doi.org/10.5281/zenodo.25524909); concept DOI:
+[10.5281/zenodo.25524908](https://doi.org/10.5281/zenodo.25524908)). Code is licensed
 under [MIT](LICENSE); report text and figures are [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).
 Third-party materials retain their original terms.
 
