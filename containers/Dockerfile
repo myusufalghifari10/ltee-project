@@ -11,9 +11,9 @@
 #
 # Build from the project folder (lesson 08):
 #   docker build --platform linux/amd64 -f containers/Dockerfile \
-#     --build-arg ENV_NAME=default -t PROJECT:0.1.0 .
+#     --build-arg ENV_NAME=pipeline -t ltee-project:0.1.0 .
 # Run a command with the project folder mounted at /work:
-#   docker run --rm -v "$PWD":/work -w /work PROJECT:0.1.0 python --version
+#   docker run --rm -v "$PWD":/work -w /work ltee-project:0.1.0 python --version
 
 ARG PIXI_VERSION=0.83.0
 
@@ -28,7 +28,8 @@ RUN pixi install --locked --environment ${ENV_NAME}
 RUN pixi shell-hook --environment ${ENV_NAME} --shell bash > /shell-hook.sh \
  && printf '#!/bin/bash\n' > /entrypoint.sh \
  && cat /shell-hook.sh >> /entrypoint.sh \
- && printf 'exec "$@"\n' >> /entrypoint.sh
+ && printf 'exec "$@"\n' >> /entrypoint.sh \
+ && chmod 0755 /entrypoint.sh
 
 FROM ubuntu:24.04 AS production
 ARG ENV_NAME=default
@@ -36,7 +37,7 @@ LABEL org.opencontainers.image.description="Software environment '${ENV_NAME}' o
 # The environment must keep the same path (prefix) as in the build stage:
 # environments cannot be moved.
 COPY --from=build /opt/project/.pixi/envs/${ENV_NAME} /opt/project/.pixi/envs/${ENV_NAME}
-COPY --from=build --chmod=0755 /entrypoint.sh /entrypoint.sh
+COPY --from=build /entrypoint.sh /entrypoint.sh
 # PATH as well, for tools that ignore the entrypoint (apptainer exec)
 ENV PATH=/opt/project/.pixi/envs/${ENV_NAME}/bin:$PATH
 WORKDIR /work
