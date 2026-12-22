@@ -1,7 +1,7 @@
 cff-version: 1.2.0
-message: "If you use this work, please cite it as below."
-title: "LTEE Project"
-abstract: "Variant calling on three E. coli samples from the Long-Term Evolution Experiment"
+message: "Please cite this implementation and the original study when using this work."
+title: "LTEE variant calling"
+abstract: "A reproducible comparison of filtered variant counts in three Long-Term Evolution Experiment samples using Pixi, Snakemake, Nextflow and Quarto."
 type: software
 authors:
   - given-names: "Muhammad Yusuf"
@@ -10,5 +10,42 @@ authors:
     orcid: "https://orcid.org/0009-0006-8450-1284"
 repository-code: "https://github.com/myusufalghifari10/ltee-project"
 license: MIT
-version: 0.1.0
-date-released: "2026-12-22"
+version: "0.1.0"
+keywords:
+  - reproducibility
+  - variant calling
+  - Long-Term Evolution Experiment
+references:
+  - type: article
+    title: "Tempo and mode of genome evolution in a 50,000-generation experiment"
+    authors:
+      - family-names: Tenaillon
+        given-names: Olivier
+      - family-names: Barrick
+        given-names: Jeffrey E.
+      - family-names: Ribeck
+        given-names: Noah
+      - family-names: Deatherage
+        given-names: Daniel E.
+      - family-names: Blanchard
+        given-names: Jeffrey L.
+      - family-names: Dasgupta
+        given-names: Aurko
+      - family-names: Wu
+        given-names: Gabriel C.
+      - family-names: Wielgoss
+        given-names: Sébastien
+      - family-names: Cruveiller
+        given-names: Stéphane
+      - family-names: Médigue
+        given-names: Claudine
+      - family-names: Schneider
+        given-names: Dominique
+      - family-names: Lenski
+        given-names: Richard E.
+    journal: Nature
+    volume: 536
+    start: 165
+    end: 170
+    year: 2016
+    doi: "10.1038/nature18959"
