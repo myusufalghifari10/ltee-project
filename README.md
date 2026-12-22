@@ -71,3 +71,13 @@ Practice project from the Reproducible and Open Science lessons.
 ## Get the data
 
     pixi exec python scripts/download_data.py
+
+## Container
+
+Build the pipeline environment from `pixi.lock` on Linux/amd64:
+
+```bash
+docker build --platform linux/amd64 -f containers/Dockerfile --build-arg ENV_NAME=pipeline -t ltee-project:0.1.0 .
+```
+
+Lesson 08 local image ID: `sha256:d337fe15d26eef4154c9c016d85d4dacbe4a4481266ffc98eea84ff2ba82b99f`. See [container notes](containers/README.md).
