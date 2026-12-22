@@ -67,3 +67,7 @@ for text). This implementation uses the course template, example data and
 lesson code with project-specific documentation and checks.
 
 Practice project from the Reproducible and Open Science lessons.
+
+## Get the data
+
+    pixi exec python scripts/download_data.py
