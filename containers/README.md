@@ -4,7 +4,8 @@ Recipes for container images of this project's environment:
 
 - `Dockerfile`: builds an image whose software comes from `pixi.lock`
   (lesson 08), so the container and your laptop cannot drift apart.
-- `apptainer.def`: the same for HPC clusters that use Apptainer.
+- `apptainer.def`: optional conversion from the local Docker image to a SIF file.
+  It does not require a published registry image. This recipe is untested.
 
 ## Lesson 08 local verification
 
@@ -13,8 +14,9 @@ was `sha256:d337fe15d26eef4154c9c016d85d4dacbe4a4481266ffc98eea84ff2ba82b99f`. T
 All variant records for the three samples matched the local Pixi run.
 The comparison excludes VCF headers, which contain run dates and paths.
 
-Run from the repository root after downloading the data:
+This historical test used the lesson 08 checkout. In a current checkout,
+use a separate output directory to avoid overwriting Snakemake results:
 
 ```bash
-docker run --rm --platform linux/amd64 --user "$(id -u):$(id -g)" -v "$PWD":/work -w /work ltee-project:0.1.0 bash scripts/run_variant_calling.sh
+docker run --rm --platform linux/amd64 --user "$(id -u):$(id -g)" -v "$PWD":/work -w /work ltee-project:local bash scripts/run_variant_calling.sh 2 results/docker
 ```
